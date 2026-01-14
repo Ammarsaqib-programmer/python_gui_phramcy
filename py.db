@@ -1,0 +1,45 @@
+import sqlite3
+
+DB_NAME = "pharmacy.db"
+
+def get_connection():
+    return sqlite3.connect(DB_NAME)
+
+def initialize_db():
+    conn = get_connection()
+    cur = conn.cursor()
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        username TEXT PRIMARY KEY,
+        password TEXT NOT NULL
+    )
+    """)
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS pharma (
+        Ref TEXT PRIMARY KEY,
+        MedName TEXT
+    )
+    """)
+
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS pharmacy (
+        Ref_no TEXT PRIMARY KEY,
+        cmpName TEXT,
+        TypeMed TEXT,
+        Issuedate TEXT,
+        Expdate TEXT,
+        Sideeffect TEXT,
+        warning TEXT,
+        dosage TEXT,
+        Price REAL,
+        product INTEGER,
+        Uses TEXT,
+        MedName TEXT,
+        LotNo TEXT
+    )
+    """)
+
+    conn.commit()
+    conn.close()
